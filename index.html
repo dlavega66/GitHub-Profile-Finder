@@ -8,7 +8,7 @@
 </head>
 
 <body>
-
+<!-- Contenedor del video de fondo -->
   <div class="video-container">
     <video autoplay muted loop playsinline class="bg-video" id="bgVideo">
       <source src="github-bg.mp4" type="video/mp4" />
@@ -18,12 +18,13 @@
   </div>
 
   <main class="hero">
+    <!-- Panel principal donde el usuario realiza la búsqueda -->
     <section class="search-panel">
       <h1>GitHub Profile Finder</h1>
       <p class="subtitle">
         Search any GitHub user and explore profile details and repositories.
       </p>
-
+      <!-- Formulario para introducir el nombre de usuario de GitHub -->
       <form id="searchForm" class="search-box">
         <input
           type="text"
@@ -37,7 +38,7 @@
 
       <p id="message" class="message"></p>
     </section>
-
+    <!-- Sección donde se mostrarán los resultados del usuario encontrado -->
     <section id="profileSection" class="results hidden">
       <div class="profile-card">
         <div class="profile-header">
@@ -72,6 +73,7 @@
         </div>
       </div>
 
+      <!-- Lista de repositorios públicos del usuario -->
       <div class="repos-card">
         <h3>Repositories</h3>
         <div id="reposList" class="repos-list"></div>

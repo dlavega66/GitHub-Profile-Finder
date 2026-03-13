@@ -1,7 +1,10 @@
+
+// Obtener elementos del DOM necesarios para la búsqueda
 const searchForm = document.getElementById("searchForm");
 const usernameInput = document.getElementById("usernameInput");
 const message = document.getElementById("message");
 const profileSection = document.getElementById("profileSection");
+
 const avatar = document.getElementById("avatar");
 const nameElement = document.getElementById("name");
 const loginElement = document.getElementById("login");
@@ -12,9 +15,11 @@ const reposCountElement = document.getElementById("reposCount");
 const profileLink = document.getElementById("profileLink");
 const reposList = document.getElementById("reposList");
 
+// Evento que se ejecuta cuando el usuario envía el formulari
 searchForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
+  // Se obtiene el nombre de usuario escrito en el input
   const username = usernameInput.value.trim();
 
   if (username === "") {
@@ -22,11 +27,12 @@ searchForm.addEventListener("submit", async function (event) {
     return;
   }
 
-  showMessage("Searching user...");
+  showMessage("Searching profile...");
   profileSection.classList.add("hidden");
   reposList.innerHTML = "";
 
   try {
+    // Petición a la API de GitHub para obtener los datos del usuario
     const userResponse = await fetch(`https://api.github.com/users/${username}`);
 
     if (!userResponse.ok) {
@@ -35,16 +41,25 @@ searchForm.addEventListener("submit", async function (event) {
 
     const userData = await userResponse.json();
 
-    const reposResponse = await fetch(userData.repos_url);
+    const reposResponse = await fetch(
+      `https://api.github.com/users/${username}/repos?sort=updated&per_page=6`
+    );
+
+    if (!reposResponse.ok) {
+      throw new Error("Repositories not found");
+    }
+
     const reposData = await reposResponse.json();
 
+    // Mostrar la información del perfil en la interfaz
+    // Mostrar algunos repositorios del usuario encontrado
     displayProfile(userData);
     displayRepositories(reposData);
 
-    showMessage("User found successfully.");
+    showMessage("Profile loaded successfully.");
     profileSection.classList.remove("hidden");
   } catch (error) {
-    showMessage("The user was not found. Please try another username.");
+    showMessage("User not found. Try another GitHub username.");
     profileSection.classList.add("hidden");
   }
 });
@@ -69,7 +84,7 @@ function displayRepositories(repositories) {
     return;
   }
 
-  repositories.slice(0, 6).forEach(function (repo) {
+  repositories.forEach(function (repo) {
     const repoItem = document.createElement("div");
     repoItem.classList.add("repo-item");
 
@@ -84,4 +99,10 @@ function displayRepositories(repositories) {
 
 function showMessage(text) {
   message.textContent = text;
+}
+
+const bgVideo = document.getElementById("bgVideo");
+
+if (bgVideo) {
+  bgVideo.playbackRate = 0.4;
 }
