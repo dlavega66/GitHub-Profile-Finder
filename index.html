@@ -6,19 +6,29 @@
   <title>GitHub Profile Finder</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
-  <main class="container">
-    <section class="search-card">
+
+  <div class="video-container">
+    <video autoplay muted loop playsinline class="bg-video" id="bgVideo">
+      <source src="github-bg.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="overlay"></div>
+  </div>
+
+  <main class="hero">
+    <section class="search-panel">
       <h1>GitHub Profile Finder</h1>
       <p class="subtitle">
-        Search for a GitHub user and view profile information plus repositories.
+        Search any GitHub user and explore profile details and repositories.
       </p>
 
       <form id="searchForm" class="search-box">
         <input
           type="text"
           id="usernameInput"
-          placeholder="Enter a GitHub username"
+          placeholder="Search GitHub username..."
           autocomplete="off"
           required
         />
@@ -28,33 +38,37 @@
       <p id="message" class="message"></p>
     </section>
 
-    <section id="profileSection" class="profile-section hidden">
+    <section id="profileSection" class="results hidden">
       <div class="profile-card">
-        <div class="avatar-box">
-          <img id="avatar" src="" alt="GitHub avatar" />
-        </div>
+        <div class="profile-header">
+          <img id="avatar" src="" alt="" class="avatar" />
 
-        <div class="profile-info">
-          <h2 id="name">GitHub User</h2>
-          <p id="login" class="login"></p>
-          <p id="bio" class="bio"></p>
+          <div class="profile-main-info">
+            <h2 id="name">GitHub User</h2>
+            <p id="login" class="login"></p>
+            <p id="bio" class="bio"></p>
 
-          <div class="stats">
-            <div class="stat-item">
-              <span class="stat-number" id="followers">0</span>
-              <span class="stat-label">Followers</span>
+            <div class="stats">
+              <div class="stat-item">
+                <span id="followers" class="stat-number">0</span>
+                <span class="stat-label">Followers</span>
+              </div>
+
+              <div class="stat-item">
+                <span id="following" class="stat-number">0</span>
+                <span class="stat-label">Following</span>
+              </div>
+
+              <div class="stat-item">
+                <span id="reposCount" class="stat-number">0</span>
+                <span class="stat-label">Repos</span>
+              </div>
             </div>
-            <div class="stat-item">
-              <span class="stat-number" id="following">0</span>
-              <span class="stat-label">Following</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number" id="reposCount">0</span>
-              <span class="stat-label">Public Repos</span>
-            </div>
+
+            <a id="profileLink" href="#" target="_blank" class="profile-link">
+              View Profile
+            </a>
           </div>
-
-          <a id="profileLink" href="#" target="_blank">View GitHub Profile</a>
         </div>
       </div>
 
